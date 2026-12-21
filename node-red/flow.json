@@ -1,0 +1,625 @@
+[
+    {
+        "id": "fa4a2f49084b35ac",
+        "type": "tab",
+        "label": "流程4",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "778b606883f5de19",
+        "type": "mqtt in",
+        "z": "fa4a2f49084b35ac",
+        "name": "pin in",
+        "topic": "door/pin",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "b0543e9fe36e1398",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 110,
+        "y": 260,
+        "wires": [
+            [
+                "495963cc375ff4f8"
+            ]
+        ]
+    },
+    {
+        "id": "e5baa29f3cf900fd",
+        "type": "mqtt out",
+        "z": "fa4a2f49084b35ac",
+        "name": "door cmd",
+        "topic": "door/cmd",
+        "qos": "0",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "b0543e9fe36e1398",
+        "x": 220,
+        "y": 420,
+        "wires": []
+    },
+    {
+        "id": "baad379c38b59b26",
+        "type": "ui_text",
+        "z": "fa4a2f49084b35ac",
+        "group": "69f6f1015a5059f8",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Door status",
+        "format": "{{msg.statusText}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 290,
+        "y": 260,
+        "wires": []
+    },
+    {
+        "id": "0759e6c1743420fb",
+        "type": "ui_button",
+        "z": "fa4a2f49084b35ac",
+        "name": "",
+        "group": "69f6f1015a5059f8",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "label": "遠端開門",
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "payload": "OPEN",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "x": 180,
+        "y": 560,
+        "wires": [
+            [
+                "e5baa29f3cf900fd"
+            ]
+        ]
+    },
+    {
+        "id": "b1f1079611b0d5f0",
+        "type": "ui_button",
+        "z": "fa4a2f49084b35ac",
+        "name": "",
+        "group": "69f6f1015a5059f8",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "label": "立即上鎖",
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "payload": "LOCK",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "x": 180,
+        "y": 640,
+        "wires": [
+            [
+                "e5baa29f3cf900fd"
+            ]
+        ]
+    },
+    {
+        "id": "9a89d376be8d23c7",
+        "type": "mqtt in",
+        "z": "fa4a2f49084b35ac",
+        "name": "alarm in",
+        "topic": "door/alarm",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "b0543e9fe36e1398",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 90,
+        "y": 720,
+        "wires": [
+            [
+                "373846e85d67232f",
+                "f72600ea5d3c8444"
+            ]
+        ]
+    },
+    {
+        "id": "373846e85d67232f",
+        "type": "ui_text",
+        "z": "fa4a2f49084b35ac",
+        "group": "69f6f1015a5059f8",
+        "order": 3,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Security Alarm",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 280,
+        "y": 720,
+        "wires": []
+    },
+    {
+        "id": "812832ad1c80851b",
+        "type": "ui_switch",
+        "z": "fa4a2f49084b35ac",
+        "name": "",
+        "label": "switch",
+        "tooltip": "",
+        "group": "69f6f1015a5059f8",
+        "order": 4,
+        "width": 0,
+        "height": 0,
+        "passthru": true,
+        "decouple": "false",
+        "topic": "topic",
+        "topicType": "msg",
+        "style": "",
+        "onvalue": "VIB_ON",
+        "onvalueType": "str",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "VIB_OFF",
+        "offvalueType": "str",
+        "officon": "",
+        "offcolor": "",
+        "animate": false,
+        "className": "",
+        "x": 130,
+        "y": 140,
+        "wires": [
+            [
+                "e5baa29f3cf900fd"
+            ]
+        ]
+    },
+    {
+        "id": "8df67299b43dacdc",
+        "type": "ui_text_input",
+        "z": "fa4a2f49084b35ac",
+        "name": "",
+        "label": "設置新密碼1到4數字",
+        "tooltip": "",
+        "group": "69f6f1015a5059f8",
+        "order": 5,
+        "width": 0,
+        "height": 0,
+        "passthru": true,
+        "mode": "text",
+        "delay": "0",
+        "topic": "topic",
+        "sendOnBlur": true,
+        "className": "",
+        "topicType": "msg",
+        "x": 160,
+        "y": 880,
+        "wires": [
+            [
+                "f3c6d3fb823bb59b"
+            ]
+        ]
+    },
+    {
+        "id": "f3c6d3fb823bb59b",
+        "type": "function",
+        "z": "fa4a2f49084b35ac",
+        "name": "save pin",
+        "func": "let newPin = String(msg.payload).trim();\nif (/^[1-4]{4}$/.test(newPin)) {\n    flow.set(\"validPin\", newPin);\n    return { payload: \"PIN:\" + newPin, statusText: \"✅ 密碼已更新為：\" + newPin };\n}\nreturn null;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 220,
+        "y": 980,
+        "wires": [
+            [
+                "e5baa29f3cf900fd"
+            ]
+        ]
+    },
+    {
+        "id": "5fd735f3e5a1e61d",
+        "type": "ui_template",
+        "z": "fa4a2f49084b35ac",
+        "group": "69f6f1015a5059f8",
+        "name": "最近出入紀錄",
+        "order": 6,
+        "width": 0,
+        "height": 0,
+        "format": "<div style=\"line-height: 1.7; font-size: 14px;\">\n    <b>📋 最近 5 筆進出紀錄：</b><br>\n    <span ng-bind-html=\"msg.payload\"></span>\n</div>",
+        "storeOutMessages": true,
+        "fwdInMessages": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 160,
+        "y": 800,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "495963cc375ff4f8",
+        "type": "function",
+        "z": "fa4a2f49084b35ac",
+        "name": "check pin",
+        "func": "let validPin = flow.get(\"validPin\") || \"1234\";\nlet inputPin = String(msg.payload).trim();\nlet timeStr = new Date().toLocaleTimeString();\n\nlet logs = flow.get(\"accessLogs\") || [];\nlet statusMsg = {};\nlet cmdMsg = {};\n\nif (inputPin === validPin) {\n    statusMsg.statusText = \"UNLOCKED (密碼正確 - \" + timeStr + \")\";\n    cmdMsg.payload = \"OPEN\";\n    logs.unshift(\"🟢 [\" + timeStr + \"] 密碼正確開門\");\n} else {\n    statusMsg.statusText = \"DENIED (密碼錯誤 - \" + timeStr + \")\";\n    cmdMsg.payload = \"DENY\";\n    logs.unshift(\"🔴 [\" + timeStr + \"] 密碼錯誤 (\" + inputPin + \")\");\n}\n\nif (logs.length > 5) {\n    logs = logs.slice(0, 5);\n}\nflow.set(\"accessLogs\", logs);\n\nreturn [statusMsg, cmdMsg, { payload: logs.join(\"<br>\") }];",
+        "outputs": 3,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 280,
+        "y": 340,
+        "wires": [
+            [
+                "baad379c38b59b26"
+            ],
+            [
+                "e5baa29f3cf900fd"
+            ],
+            [
+                "5fd735f3e5a1e61d"
+            ]
+        ]
+    },
+    {
+        "id": "67f2d0c81f841ad1",
+        "type": "ui_template",
+        "z": "fa4a2f49084b35ac",
+        "group": "69f6f1015a5059f8",
+        "name": "門口即時影像",
+        "order": 7,
+        "width": "6",
+        "height": "6",
+        "format": "<div style=\"text-align: center;\">\n    <div ng-if=\"msg.payload\">\n        <img ng-src=\"{{msg.payload}}\" style=\"width: 100%; height: auto; border-radius: 8px;\" />\n    </div>\n    <div ng-if=\"!msg.payload\" style=\"padding: 30px 10px; color: #888; border: 1px dashed #ccc; border-radius: 8px;\">\n        📷 鏡頭待機中（異常敲門／密碼錯誤 3 次自動啟動畫面）\n    </div>\n</div>",
+        "storeOutMessages": true,
+        "fwdInMessages": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 460,
+        "y": 560,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "f72600ea5d3c8444",
+        "type": "function",
+        "z": "fa4a2f49084b35ac",
+        "name": "camera trigger",
+        "func": "let now = Date.now();\nlet text = String(msg.payload);\nlet manualOn = flow.get(\"camManual\") || false;\n\nif (typeof msg.payload === \"boolean\" || msg.topic === \"cam_manual\") {\n    manualOn = (msg.payload === true || msg.payload === \"ON\");\n    flow.set(\"camManual\", manualOn);\n}\n\n// 收到門鎖 ESP32 的警告訊號時，自動開啟監視器 15 秒\nif (text.includes(\"警告\") || text.includes(\"ALARM\")) {\n    flow.set(\"camHoldUntil\", now + 15000);\n}\n\nlet holdUntil = flow.get(\"camHoldUntil\") || 0;\nlet show = manualOn || (now < holdUntil);\n\nlet lastShow = flow.get(\"lastCamShow\");\nif (show === lastShow) {\n    return null;\n}\nflow.set(\"lastCamShow\", show);\n\nreturn { payload: show ? \"http://172.20.10.11:81/stream\" : \"\" };",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 460,
+        "y": 820,
+        "wires": [
+            [
+                "67f2d0c81f841ad1"
+            ]
+        ]
+    },
+    {
+        "id": "146a3415da844beb",
+        "type": "ui_switch",
+        "z": "fa4a2f49084b35ac",
+        "name": "",
+        "label": "手動監控開關",
+        "tooltip": "",
+        "group": "69f6f1015a5059f8",
+        "order": 8,
+        "width": 0,
+        "height": 0,
+        "passthru": true,
+        "decouple": "false",
+        "topic": "cam_manual",
+        "topicType": "msg",
+        "style": "",
+        "onvalue": "true",
+        "onvalueType": "bool",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "false",
+        "offvalueType": "bool",
+        "officon": "",
+        "offcolor": "",
+        "animate": false,
+        "className": "",
+        "x": 440,
+        "y": 140,
+        "wires": [
+            [
+                "f72600ea5d3c8444"
+            ]
+        ]
+    },
+    {
+        "id": "639404d0027ae05c",
+        "type": "mqtt in",
+        "z": "fa4a2f49084b35ac",
+        "name": "",
+        "topic": "door/env",
+        "qos": "2",
+        "datatype": "json",
+        "broker": "b0543e9fe36e1398",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 140,
+        "y": 1240,
+        "wires": [
+            [
+                "9342cae3cc715683",
+                "516617696187f246",
+                "73f989c1a0e5eac9"
+            ]
+        ]
+    },
+    {
+        "id": "9342cae3cc715683",
+        "type": "ui_gauge",
+        "z": "fa4a2f49084b35ac",
+        "name": "",
+        "group": "69f6f1015a5059f8",
+        "order": 9,
+        "width": 0,
+        "height": 0,
+        "gtype": "gage",
+        "title": "室內溫度",
+        "label": "溫度(0到60度）",
+        "format": "{{msg.payload.temp}}",
+        "min": 0,
+        "max": "60",
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": false,
+        "className": "",
+        "x": 460,
+        "y": 1200,
+        "wires": []
+    },
+    {
+        "id": "516617696187f246",
+        "type": "ui_gauge",
+        "z": "fa4a2f49084b35ac",
+        "name": "",
+        "group": "69f6f1015a5059f8",
+        "order": 10,
+        "width": 0,
+        "height": 0,
+        "gtype": "gage",
+        "title": "室內濕度",
+        "label": "％(0到100)",
+        "format": "{{msg.payload.hum}}",
+        "min": 0,
+        "max": "100",
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": false,
+        "className": "",
+        "x": 460,
+        "y": 1280,
+        "wires": []
+    },
+    {
+        "id": "73f989c1a0e5eac9",
+        "type": "ui_gauge",
+        "z": "fa4a2f49084b35ac",
+        "name": "",
+        "group": "69f6f1015a5059f8",
+        "order": 11,
+        "width": 0,
+        "height": 0,
+        "gtype": "gage",
+        "title": "氣體指數",
+        "label": "0到4095",
+        "format": "{{msg.payload.gas}}",
+        "min": 0,
+        "max": "4095",
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": false,
+        "className": "",
+        "x": 460,
+        "y": 1360,
+        "wires": []
+    },
+    {
+        "id": "b0543e9fe36e1398",
+        "type": "mqtt-broker",
+        "name": "",
+        "broker": "127.0.0.1",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "69f6f1015a5059f8",
+        "type": "ui_group",
+        "name": "Door control",
+        "tab": "be49ecc516d69eae",
+        "order": 4,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "be49ecc516d69eae",
+        "type": "ui_tab",
+        "name": "MQTT",
+        "icon": "dashboard",
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "bb4cd9ed93af796b",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-dashboard": "3.6.6"
+        }
+    },
+    {
+        "id": "lwt_mqtt_in_status",
+        "type": "mqtt in",
+        "z": "fa4a2f49084b35ac",
+        "name": "device status (LWT)",
+        "topic": "door/status",
+        "qos": "1",
+        "datatype": "auto-detect",
+        "broker": "b0543e9fe36e1398",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 140,
+        "y": 1440,
+        "wires": [
+            [
+                "lwt_ui_text_status"
+            ]
+        ]
+    },
+    {
+        "id": "lwt_ui_text_status",
+        "type": "ui_text",
+        "z": "fa4a2f49084b35ac",
+        "group": "69f6f1015a5059f8",
+        "order": 12,
+        "width": 0,
+        "height": 0,
+        "name": "ESP32 連線狀態",
+        "label": "ESP32 狀態 (LWT)",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 420,
+        "y": 1440,
+        "wires": []
+    },
+    {
+        "id": "gas_th_slider_ui",
+        "type": "ui_slider",
+        "z": "fa4a2f49084b35ac",
+        "name": "瓦斯門檻調整",
+        "label": "瓦斯警報門檻",
+        "tooltip": "遠端修改 ESP32 的 MQ-2 觸發門檻",
+        "group": "69f6f1015a5059f8",
+        "order": 13,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "outs": "end",
+        "topic": "gas_th",
+        "topicType": "str",
+        "min": 500,
+        "max": 4095,
+        "step": 100,
+        "className": "",
+        "x": 140,
+        "y": 1520,
+        "wires": [
+            [
+                "gas_th_fmt_fn"
+            ]
+        ]
+    },
+    {
+        "id": "gas_th_fmt_fn",
+        "type": "function",
+        "z": "fa4a2f49084b35ac",
+        "name": "format GAS_TH",
+        "func": "return { payload: \"GAS_TH:\" + String(msg.payload) };",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 380,
+        "y": 1520,
+        "wires": [
+            [
+                "e5baa29f3cf900fd"
+            ]
+        ]
+    }
+]
