@@ -1,0 +1,16 @@
+# 機密與本地設定（禁止上傳 GitHub）
+esp32/wifi_config.py
+.env
+
+# Python / uv 快取
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# 系統與執行產生檔
+.DS_Store
+snapshots/
+data/*.csv
+data/*.json
+video/*.mp4

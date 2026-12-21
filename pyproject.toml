@@ -1,0 +1,12 @@
+[project]
+name = "smart-door-guard"
+version = "1.0.0"
+description = "115-1 基礎程式設計期末專題：全能智慧型門禁管家"
+requires-python = ">=3.9"
+dependencies = [
+    "paho-mqtt>=2.0.0",
+    "matplotlib>=3.7.0",
+]
+
+[tool.uv]
+dev-dependencies = []
